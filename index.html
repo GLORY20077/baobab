@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Le Baobab — Cuisine d'Afrique</title>
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.0.0/index.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.0.0/700.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5.0.0/index.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5.0.0/500.min.css" rel="stylesheet" />
+<style>
+  :root {
+    --terracotta: #c25e3a;
+    --terracotta-dark: #a04a2b;
+    --gold: #d9a441;
+    --cream: #faf3ea;
+    --ink: #241a12;
+    --brown: #3a2a1c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Jost', sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+  }
+  h1, h2, h3, .brand { font-family: 'Playfair Display', serif; }
+
+  /* ------- Nav ------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(36, 26, 18, 0.85);
+    backdrop-filter: blur(8px);
+  }
+  .brand { color: var(--cream); font-size: 1.4rem; font-weight: 700; letter-spacing: 1px; }
+  .brand span { color: var(--gold); }
+  nav ul { display: flex; gap: 1.8rem; list-style: none; }
+  nav a { color: var(--cream); text-decoration: none; font-size: 0.95rem; letter-spacing: 0.5px; transition: color .2s; }
+  nav a:hover { color: var(--gold); }
+  .btn {
+    display: inline-block; padding: 0.8rem 2rem; border-radius: 999px;
+    background: var(--terracotta); color: #fff; text-decoration: none;
+    font-weight: 500; letter-spacing: 0.5px; border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: 1rem;
+    transition: background .2s, transform .2s;
+  }
+  .btn:hover { background: var(--terracotta-dark); transform: translateY(-2px); }
+  .btn-nav { padding: 0.5rem 1.4rem; font-size: 0.9rem; }
+  .btn-outline { background: transparent; border: 1.5px solid var(--cream); }
+  .btn-outline:hover { background: rgba(255,255,255,0.12); }
+
+  /* ------- Hero ------- */
+  header {
+    position: relative; min-height: 92vh;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    background: url('./assets/hero.png') center/cover no-repeat;
+  }
+  header::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(20,12,6,.55) 0%, rgba(20,12,6,.65) 100%);
+  }
+  .hero-content { position: relative; z-index: 1; color: var(--cream); padding: 2rem; max-width: 760px; }
+  .hero-kicker {
+    text-transform: uppercase; letter-spacing: 4px; font-size: 0.85rem; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .hero-content h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.1; margin-bottom: 1.2rem; }
+  .hero-content p { font-size: 1.15rem; opacity: .92; margin-bottom: 2rem; }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* ------- Sections ------- */
+  section { padding: 5.5rem 1.5rem; }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .kicker { text-transform: uppercase; letter-spacing: 4px; font-size: 0.8rem; color: var(--terracotta); text-align: center; }
+  .section-title { font-size: clamp(1.9rem, 4vw, 2.8rem); text-align: center; margin: .4rem 0 .8rem; }
+  .section-sub { text-align: center; max-width: 620px; margin: 0 auto 3rem; color: #6b5946; }
+  .divider { width: 64px; height: 3px; background: var(--gold); margin: 0 auto 1.2rem; border-radius: 2px; }
+
+  /* ------- À propos ------- */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .about-grid img { width: 100%; border-radius: 18px; box-shadow: 0 24px 48px rgba(36,26,18,.25); }
+  .about-grid h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+  .about-grid p { color: #5b4a39; margin-bottom: 1rem; }
+  .about-stats { display: flex; gap: 2.5rem; margin-top: 1.6rem; }
+  .stat b { display: block; font-size: 1.9rem; font-family: 'Playfair Display', serif; color: var(--terracotta); }
+  .stat span { font-size: .85rem; color: #6b5946; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ------- Menu ------- */
+  .menu-section { background: var(--brown); color: var(--cream); }
+  .menu-section .kicker { color: var(--gold); }
+  .menu-section .section-sub { color: #cbb9a4; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+  .card {
+    background: rgba(255,255,255,0.05); border-radius: 18px; overflow: hidden;
+    border: 1px solid rgba(217,164,65,0.25);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+  .card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .card-body { padding: 1.4rem; }
+  .card-body h3 { font-size: 1.25rem; margin-bottom: .4rem; color: var(--gold); }
+  .card-body p { font-size: .95rem; color: #d8c8b4; margin-bottom: .8rem; }
+  .price { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--cream); }
+
+  /* ------- Témoignages ------- */
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+  .quote {
+    background: #fff; border-radius: 18px; padding: 1.8rem;
+    box-shadow: 0 12px 28px rgba(36,26,18,.08);
+  }
+  .quote p { font-style: italic; color: #5b4a39; margin-bottom: 1rem; }
+  .quote b { color: var(--terracotta); }
+  .stars { color: var(--gold); letter-spacing: 2px; margin-bottom: .6rem; }
+
+  /* ------- Réservation ------- */
+  .resa {
+    position: relative; text-align: center; color: var(--cream);
+    background: linear-gradient(rgba(36,26,18,.82), rgba(36,26,18,.82)), url('./assets/interieur.png') center/cover no-repeat;
+  }
+  .resa h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: .8rem; }
+  .resa p { max-width: 520px; margin: 0 auto 2rem; opacity: .9; }
+  .resa-form {
+    display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; max-width: 720px; margin: 0 auto;
+  }
+  .resa-form input, .resa-form select {
+    padding: .8rem 1.1rem; border-radius: 999px; border: none; font-family: 'Jost', sans-serif;
+    font-size: .95rem; background: var(--cream); color: var(--ink); min-width: 150px;
+  }
+  #resa-ok { display: none; margin-top: 1.2rem; color: var(--gold); font-weight: 500; }
+
+  /* ------- Footer ------- */
+  footer { background: var(--ink); color: #b9a68e; padding: 3rem 1.5rem 2rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; max-width: 1080px; margin: 0 auto 2rem; }
+  footer h4 { color: var(--cream); font-family: 'Playfair Display', serif; margin-bottom: .8rem; }
+  footer p, footer li { font-size: .92rem; }
+  footer ul { list-style: none; }
+  .copy { text-align: center; font-size: .8rem; border-top: 1px solid rgba(255,255,255,.1); padding-top: 1.4rem; max-width: 1080px; margin: 0 auto; }
+
+  @media (max-width: 820px) {
+    nav ul { display: none; }
+    .about-grid, .cards, .quotes, .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Le <span>Baobab</span></div>
+  <ul>
+    <li><a href="#apropos">Notre histoire</a></li>
+    <li><a href="#menu">La carte</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#reservation">Contact</a></li>
+  </ul>
+  <a class="btn btn-nav" href="#reservation">Réserver</a>
+</nav>
+
+<header>
+  <div class="hero-content">
+    <div class="hero-kicker">Cuisine d'Afrique · Cœur de ville</div>
+    <h1>Un voyage de saveurs, de Dakar à Abidjan</h1>
+    <p>Plats généreux, épices envoûtantes et hospitalité légendaire. Le Baobab célèbre la richesse des cuisines d'Afrique de l'Ouest dans un cadre chaleureux et raffiné.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#reservation">Réserver une table</a>
+      <a class="btn btn-outline" href="#menu">Découvrir la carte</a>
+    </div>
+  </div>
+</header>
+
+<section id="apropos">
+  <div class="container about-grid">
+    <img src="./assets/interieur.png" alt="Intérieur du restaurant Le Baobab" />
+    <div>
+      <div class="kicker" style="text-align:left">Notre histoire</div>
+      <h2>La table de la famille, ouverte à tous</h2>
+      <p>Né du rêve de partager les recettes transmises de génération en génération, Le Baobab marie tradition et modernité. Nos épices sont importées directement des marchés de Dakar, et chaque plat est mijoté avec patience, comme à la maison.</p>
+      <p>Sous nos suspensions en rotin et nos tissus wax, prenez place : ici, chaque repas est une fête.</p>
+      <div class="about-stats">
+        <div class="stat"><b>12</b><span>ans de passion</span></div>
+        <div class="stat"><b>25+</b><span>plats maison</span></div>
+        <div class="stat"><b>4,9★</b><span>note moyenne</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="menu-section">
+  <div class="container">
+    <div class="kicker">La carte</div>
+    <h2 class="section-title">Nos plats signature</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Une sélection de nos incontournables, préparés chaque jour avec des produits frais et des épices authentiques.</p>
+    <div class="cards">
+      <div class="card">
+        <img src="./assets/plat1.png" alt="Mafé de bœuf" />
+        <div class="card-body">
+          <h3>Mafé de bœuf</h3>
+          <p>Ragoût fondant à la sauce arachide, riz parfumé et herbes fraîches.</p>
+          <div class="price">18 €</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="./assets/plat2.png" alt="Thiéboudiène" />
+        <div class="card-body">
+          <h3>Thiéboudiène</h3>
+          <p>Le trésor du Sénégal : riz rouge, poisson grillé et légumes mijotés.</p>
+          <div class="price">19 €</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="./assets/plat3.png" alt="Puff-puff à la mangue" />
+        <div class="card-body">
+          <h3>Puff-puff & mangue</h3>
+          <p>Beignets dorés, coulis de mangue fraîche et infusion d'hibiscus.</p>
+          <div class="price">9 €</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="container">
+    <div class="kicker">Ils en parlent</div>
+    <h2 class="section-title">Le bouche à oreille</h2>
+    <div class="divider"></div>
+    <div class="quotes">
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>« Le meilleur mafé que j'ai mangé en dehors de Dakar. L'accueil est d'une chaleur incroyable. »</p>
+        <b>— Awa D.</b>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>« Un cadre magnifique, des saveurs qui voyagent. On y retourne chaque mois en famille. »</p>
+        <b>— Julien M.</b>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>« Le thiéboudiène est une merveille, et le jus de bissap fait maison vaut le détour à lui seul. »</p>
+        <b>— Fatou S.</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reservation" class="resa">
+  <div class="container">
+    <div class="kicker" style="color: var(--gold)">Réservation</div>
+    <h2>Votre table vous attend</h2>
+    <p>Réservez en quelques secondes — nous nous occupons du reste. Karibu, bienvenue !</p>
+    <form class="resa-form" onsubmit="event.preventDefault(); document.getElementById('resa-ok').style.display='block'; this.reset();">
+      <input type="text" placeholder="Votre nom" required />
+      <input type="date" required />
+      <select>
+        <option>19h00</option><option>19h30</option><option>20h00</option>
+        <option>20h30</option><option>21h00</option>
+      </select>
+      <select>
+        <option>2 personnes</option><option>3 personnes</option>
+        <option>4 personnes</option><option>5+ personnes</option>
+      </select>
+      <button class="btn" type="submit">Réserver</button>
+    </form>
+    <div id="resa-ok">✓ Merci ! Votre demande de réservation a bien été enregistrée.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Le Baobab</h4>
+      <p>Cuisine d'Afrique de l'Ouest, généreuse et authentique, au cœur de la ville.</p>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <ul>
+        <li>Mar – Dim : 12h – 14h30</li>
+        <li>Mar – Dim : 19h – 23h</li>
+        <li>Fermé le lundi</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>12 rue des Épices, 75011 Paris</li>
+        <li>01 23 45 67 89</li>
+        <li>bonjour@lebaobab.fr</li>
+      </ul>
+    </div>
+  </div>
+  <div class="copy">© 2026 Le Baobab — Tous droits réservés</div>
+</footer>
+
+</body>
+</html>
